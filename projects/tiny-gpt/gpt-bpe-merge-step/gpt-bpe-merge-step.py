@@ -15,10 +15,10 @@ def merge_most_frequent(ids: list, new_id: int) -> tuple:
       sequence = (ids[i], ids[i+1])
       if sequence == most_frequent:
         new_ids.append(new_id)
-        i += 1
+        i += 2
       else:
         new_ids.append(ids[i])
-      if i == len(ids) - 2:
-        new_ids.append(ids[i+1])
-      i += 1  
+        i += 1  
+    if i == len(ids) - 1:
+        new_ids.append(ids[i])
     return ((most_frequent[0], most_frequent[1]), new_ids)
